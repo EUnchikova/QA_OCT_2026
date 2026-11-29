@@ -46,6 +46,23 @@ public class Main {
         truck.mode4x4();
         truck.addCargo();
 
+        System.out.println("==============================");
+
+        Plane plane = new Plane();
+        plane.flightId = "QA-2026";
+        plane.maxPassengers = 150;
+        plane.takenPassengers = 45;
+        plane.printFlightInfo();
+
+        plane.registerPassengers(30);
+        plane.printFlightInfo();
+
+        plane.registerPassengers(100);
+        plane.printFlightInfo();
+
+
+        System.out.println("=============================");
+
         carService.paintCar(thatCar, "black");
         carService.paintCar(myCar2, "red");
 
