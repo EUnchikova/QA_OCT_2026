@@ -9,17 +9,32 @@ package org.prog.session6.poly;
 
 public class Main {
 
+//    public static void main(String[] args) {
+//        Mazda mazda = new Mazda();
+//            Ford Ford = new Ford();
+//            drive(mazda);
+//        drive(Ford);
+//    }
+//
+//    public static void drive (ICar car) {
+//        car.accelerate();
+//        car.turnRight();
+//        car.turnLeft();
+//        car.brake();
+    //  }
+
     public static void main(String[] args) {
-        Mazda mazda = new Mazda();
-        Ford Ford = new Ford();
-        drive(mazda);
-        drive(Ford);
+
+        Android android = new Android();
+        Apple apple = new Apple();
+        unlockAndCall(android);
+        unlockAndCall(apple);
     }
 
-    public static void drive (ICar car) {
-        car.accelerate();
-        car.turnRight();
-        car.turnLeft();
-        car.brake();
+    public static void unlockAndCall(IPhone phone) {
+
+        phone.unlock();
+        phone.call();
+
     }
 }
