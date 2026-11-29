@@ -8,18 +8,17 @@ package org.prog.session7.object;
 public class DemoObject {
 
     public static void main(String[] args) {
-        Bike b1 = new Bike();
-        Bike b2 = new Bike();
+    Android android1 = new Android();
+    android1.color = "blue";
+    android1.model = "Galaxy S24";
+    Android android2 = new Android();
+    android2.color = "blue";
+    android2.model = "Galaxy S24";
+    Apple apple1 = new Apple();
+    apple1.color = "red";
+    apple1.model = "iPhone 17";
 
-
-        b1.color = "red";
-        b2.color = "blue";
-
-        System.out.println("Our bikes: ");
-        System.out.println(b1);
-        System.out.println(b2);
-        System.out.println(b1.equals(b2));
-        System.out.println(b1.hashCode());
-        System.out.println(b2.hashCode());
+        System.out.println("android1 equals android2:" + android1.equals(android2));
+        System.out.println("android1 equals apple1:" + android1.equals(apple1));
     }
 }
