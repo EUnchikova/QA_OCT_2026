@@ -1,9 +1,12 @@
 package org.prog.session8.collections;
 
 import org.prog.session7.object.Bike;
+import org.prog.session8.MyPhoneException;
+import org.prog.session8.Phone;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 //TODO: Create list of Apple or Android phones (10 items)
 //TODO: Assign color and model to each phone in that list
@@ -12,41 +15,22 @@ import java.util.List;
 //TODO: for each phone - if phone has null model or null color - throw MyPhoneException
 
 public class ListDemo {
-
-    public static void main(String[] args) {
-        List<Bike> bikes = new ArrayList<>();
-
-//        bikes.add(new Bike());
-//        bikes.get(0).color = "red";
-//
-//        Bike b = new Bike();
-//        b.color = "red";
-//
-//        System.out.println(bikes.contains(b));
-
-        List<String> aList = new ArrayList<>();
-        List<String> aList2 = new ArrayList<>();
-        aList.add("e1");
-        aList.add("e2");
-        aList.add("e3");
-
-        aList2.add("e3");
-        aList2.add("e4");
-        aList2.add("e5");
-
-//        System.out.println(aList.retainAll(aList2));
-//        System.out.println(aList.size());
-//        aList.removeAll(aList2);
-//        System.out.println(aList.size());
-        aList.addAll(aList2);
-//        System.out.println(aList.size());
-
-        for (String someString : aList) {
-            System.out.println(someString);
-        }
-
-        for (int i = 0; i < aList.size(); i++) {
-            System.out.println(aList.get(i));
-        }
+public static void main(String[] args) {
+    String[] colors = { "red", "green", "blue", "yellow" };
+    Random random = new Random();
+    List<Phone> phones = new ArrayList<Phone>();
+    for(int i=0;i<10;i++) {
+        Phone phone = new Phone();
+        phone.model  = "Model"+i;
+        phone.color = colors[random.nextInt(colors.length)];
+        phones.add(phone);
     }
+    phones.get(5).color = null;
+    for (Phone phone : phones) {
+        if(phone.model == null || phone.color == null) {
+            throw new MyPhoneException("Phone has null model or null color");
+        }
+        System.out.println(phone.model + " - " + phone.color);
+    }
+}
 }
